@@ -61,7 +61,7 @@ Frame scripts run with `Components` available — i.e. chrome privileges, in the
   `devtools.debugger.remote-enabled=true`, `devtools.debugger.remote-port=52222` in
   `/usr/local/b2g/profile/prefs.js` and `/apps_nv/b2g/profile/prefs.js`. (The on‑screen way to
   enable it is Menu → Help → About Firefox OS → hold RED 10 s → Devtools = On.)
-- **A persistent bridge** to `192.168.178.165:52222` (each new RDP connection needs an on‑TV
+- **A persistent bridge** to `TV:52222` (each new RDP connection needs an on‑TV
   approval; the bridge keeps one approved connection).
 - The packaged‑install path only blocks `devtools.apps.forbidden-permissions`
   (`embed-apps,engineering-mode,embed-widgets`) and `pana-ext` while the certified gate is on.
