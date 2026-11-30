@@ -1,8 +1,5 @@
 # live-tools — Panasonic TX-55EXW584 root access
 
-Full write-up: [`../ROOT_EXPLOIT_FINDINGS.md`](../ROOT_EXPLOIT_FINDINGS.md).
-Owner-authorized work on the TV at `192.168.178.165`.
-
 All Python helpers `sys.path.insert(0,'/tmp')` and import `bridge_client`, so copy them to
 `/tmp` and run with `python3 -I`. The scripts assume a debugger bridge is running.
 
@@ -19,14 +16,12 @@ Helpers at `root#`: `rd, wr, ap, ls, rm, spawn, info0` (plus full `Components`/`
 ## 2. Root POSIX shell on TCP 22
 
 One-time: put a static ARMv7 busybox at `/tmp/busybox-arm` (Debian
-`busybox-static_1.37.0-6+b9_armhf.deb`, sha256
-`0a58280553462be5d8064f510a8abceef2610fb549d82f52027bcfc9cbdf9d1d`).
+`busybox-static_1.37.0-6+b9_armhf.deb´.
 
 ```bash
 cp posix_shell.py posix_finish2.py /tmp/
 python3 -I /tmp/posix_shell.py     # upload busybox, copy to /tmp/busybox + /tmp/sh, chmod
-python3 -I /tmp/posix_finish2.py   # applets, /tmp/login, telnetd on 22, verify
-telnet 192.168.178.165 22          # or: nc 192.168.178.165 22
+python3 -I /tmp/posix_finish2.py   # applets, /tmp/login,
 ```
 
 Caveats: unauthenticated root, LAN-wide; `/tmp` is tmpfs so it does not survive a reboot.
