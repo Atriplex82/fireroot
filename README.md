@@ -3,6 +3,11 @@
 Work on the TV Panasonic TX-55EXW584(b2g 2.1 / Gecko 34.0, firmware release 3.242). This is the canonical, reproducible account of
 how root was obtained and how to reproduce it. Created by AI
 
+> ⚠️ **What this repo is and isn't.** This is *method and tooling only*. It does **not** contain
+> Panasonic firmware, Panasonic binaries, decrypted Panasonic UI source, or extracted keys.
+> Those are Panasonic's copyrighted material and/or content-protection keys — run the tools on
+> hardware **you own** to produce them locally.For authorised research / interoperability / repair on your own device.
+
 ## Result
 
 Two things were verified on 2026-11-24:
