@@ -209,6 +209,27 @@ The debugger holds a connection until the on‑TV dialog is accepted. The correc
 - Content process uid 0 confirmed independently via the app socket's `uid` column in
   `/proc/net/tcp`.
 
+## Also confirmed on
+
+### TX-49EX600EA (2017 EX600 series)
+
+Verified 2026-12-09 with the unmodified `live-tools/` scripts; only the TV address was changed.
+
+- Platform reported by the debugger `deviceActor.getDescription`: B2G 2.1.0.0, Gecko 34.0,
+  user agent `Mozilla/5.0 (FreeBSD; Viera; rv:34.0) Gecko/20100101 Firefox/34.0`.
+- Devtools menu path is the same: MENU → Help → About Firefox OS → hold RED 10 s → Devtools On.
+- `rdp_bridge.py` with `AUTO_OK=1` connected, `root_exec.py` with the default payload wrote
+  `/tmp/rootproof` = `ROOT-OK`, and `rr.py` read it back. `rr.py /proc/self/status` showed
+  `Name: b2g`, `Uid: 0 0 0 0`.
+
+Two things that cost time on this set:
+
+- **Power-cycle after enabling Devtools.** Right after switching it on, port 52222 accepted
+  TCP and closed it immediately (0 bytes, no greeting). A full power off/on fixed it.
+- **Don't probe 52222 with plain connects** (`nc`, `/dev/tcp`, port scanners). Each connect
+  raises an approval prompt, and while one is pending every new connection is closed at once.
+  Start the bridge directly instead.
+
 ## Environment facts
 
 - Mounts: `/` ro ext4; `/tmp` tmpfs rw; `/apps_nv` (`/dev/mmcblk0p16`) rw; `/work`, `/nv`,
