@@ -1,4 +1,4 @@
-# Panasonic TX-55EXW584 — root access
+# Panasonic Viera with Firefox OS — root access
 
 Work on the TV Panasonic TX-55EXW584(b2g 2.1 / Gecko 34.0, firmware release 3.242). This is the canonical, reproducible account of
 how root was obtained and how to reproduce it. Created by AI
